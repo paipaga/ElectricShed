@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELECTRIC SHED</title>
+  <meta name="description" content="ELECTRIC SHED, um evento de música eletrónica.">
+  <link rel="icon" href="imagens/logo-preto.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="topo" data-fundo="preto">
+
+  <!-- Barra fixa no topo -->
+  <div class="barra">
+    <div class="largura">
+      <a class="marca" href="#topo" aria-label="ELECTRIC SHED, início"><img src="imagens/logo-branco.svg" alt=""
+          width="37" height="54"></a>
+      <a class="botao pequeno" href="#bilhetes">Bilhetes</a>
+    </div>
+  </div>
+
+  <!-- Abertura: o edifício do logótipo, branco sobre preto, com três pilares -->
+  <header class="abertura" data-fundo="preto">
+    <div class="edificio">
+      <div class="fachada">
+        <h1><span class="electric">ELECTRIC</span> <span class="shed">SHED</span></h1>
+      </div>
+      <div class="pilares">
+        <div class="pilar">
+        </div>
+        <div class="pilar botoes">
+          <a class="botao" href="#bilhetes">Comprar bilhete</a>
+          <a class="botao contorno" href="#cartaz">Ver cartaz</a>
+        </div>
+      </div>
+    </div>
+    <!-- Cópias dos pilares cada vez mais desfocadas, para se dissolverem no branco -->
+    <div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+
+  <main>
+
+    <section id="evento" data-fundo="branco">
+      <div class="largura">
+        <div class="duas-colunas topo">
+          <h2>O evento</h2>
+          <div class="texto-grande">
+            <p>O <span class="electric">ELECTRIC</span> SHED é um evento dedicado à música eletrónica.</p>
+            <p>[Duas ou três frases sobre o conceito, o espaço e o que o público vai encontrar.]</p>
+          </div>
+        </div>
+        <dl class="factos">
+          <div>
+            <dt>Data</dt>
+            <dd>27 de Fevereiro</dd>
+          </div>
+          <div>
+            <dt>Horário</dt>
+            <dd>18:00 - 02:00</dd>
+          </div>
+          <div class="clicavel">
+            <dt>Local</dt>
+            <dd><a href="https://www.google.com/maps/place/Barracao+de+Cultura/@41.3490593,-8.1496847,17z/data=!3m1!4b1!4m6!3m5!1s0xd24ea861cbe4e13:0x87c19e170a998586!8m2!3d41.3490593!4d-8.1471044!16s%2Fg%2F11f55d64nk?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Barracão de Cultura Macieira da Lixa, ver no Google Maps">Barracão de Cultura Macieira da Lixa
+                <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></a></dd>
+          </div>
+          <div id="bilhetes" class="clicavel">
+            <dt>Bilhetes</dt>
+            <!-- Trocar o href pelo link do evento na Shotgun -->
+            <dd><a href="https://shotgun.live/" target="_blank" rel="noopener" aria-label="Comprar bilhetes na Shotgun">SHOTGUN
+                <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Para trocar o vídeo: pôr o ficheiro novo na pasta imagens e mudar o nome em src -->
+    <section class="video" aria-label="Vídeo do evento">
+      <div class="foto"><video src="imagens/testvid.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      </div>
+      <div class="passagem para-video" data-fundo="branco"></div>
+      <div class="video-texto" data-fundo="preto">
+        <p>You got the moves We have the music</p>
+      </div>
+      <div class="passagem para-pagina" data-fundo="preto"></div>
+    </section>
+
+    <!-- Para pôr uma fotografia: <div class="foto recorte"><img src="imagens/nome.jpg" alt="Nome do artista"></div> -->
+    <section id="cartaz" class="sai" data-fundo="branco">
+      <div class="largura">
+        <h2>Cartaz</h2>
+        <ul class="artistas">
+          <li>
+            <div class="foto recorte"><img src="imagens/artista-deejaygui.jpg" alt="Deejay Gui" loading="lazy" style="object-position: 50% 0%"></div>
+            <h3>Deejay Gui</h3>
+          </li>
+          <li>
+            <div class="foto recorte"><img src="imagens/organizacao-keiros.jpg" alt="Keiros" loading="lazy" style="object-position: 50% 80%"></div>
+            <h3>Keiros</h3>
+          </li>
+          <li>
+            <div class="foto recorte">Foto</div>
+            <h3>Tomás Marquez</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="organizacao" class="entra" data-fundo="preto">
+      <div class="largura">
+        <h2>Organização</h2>
+        <div class="duas-colunas topo organizacao">
+          <article>
+            <div class="foto recorte"><img src="imagens/organizacao-hiro.jpg" alt="Hiro" loading="lazy" style="object-position: 27% 50%"></div>
+            <h3>Gonçalo Ribeiro</h3>
+            <p>Produz música e beats e anda quase sempre com a câmara atrás. Cria o som e guarda os momentos.</p>
+            <p><a href="https://www.instagram.com/goncaloribeiro_rec/" target="_blank" rel="noopener">@goncaloribeiro_rec</a></p>
+          </article>
+          <article>
+            <div class="foto recorte"><img src="imagens/organizacao-keiros.jpg" alt="Keiros" loading="lazy" style="object-position: 50% 80%"></div>
+            <h3>Miguel Queirós</h3>
+            <p>A música é o seu hobby e a sua forma de entreter quem está à volta. Quando a pista se diverte, ele diverte-se também.</p>
+            <p><a href="https://www.instagram.com/_queiross._/" target="_blank" rel="noopener">@_queiross._</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="patrocinios" data-fundo="preto">
+      <div class="largura">
+        <h2>Patrocínios</h2>
+        <div class="duas-colunas topo patrocinadores">
+          <div class="foto logotipo">Logótipo do patrocinador principal</div>
+          <div class="patrocinadores-pequenos">
+            <div class="foto logotipo">Patrocinador 2</div>
+            <div class="foto logotipo">Patrocinador 3</div>
+            <div class="foto logotipo">Patrocinador 4</div>
+            <div class="foto logotipo">Patrocinador 5</div>
+          </div>
+        </div>
+        <div class="linha apoiar">
+          <h3>Quer apoiar o <span class="electric">ELECTRIC</span> SHED?</h3>
+          <button class="botao copiar" type="button" data-email="geral.electricshed@gmail.com" aria-label="Copiar o email geral.electricshed@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            <span class="copiar-texto"><span>geral.electricshed@gmail.com</span><span class="aviso" role="status"></span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="preto" data-fundo="preto">
+    <div class="largura">
+      <img src="imagens/logo-branco.svg" alt="Logótipo shed" width="96" height="140">
+      <div class="contactos">
+        <a class="contacto" href="https://www.instagram.com/electric.shed/" target="_blank" rel="noopener" aria-label="Instagram: @electric.shed">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17" cy="7" r="1.4" fill="currentColor"/></svg>
+          @electric.shed
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- A barra troca entre claro e escuro conforme o que passa por baixo dela -->
+  <script>
+    addEventListener("load", () => setTimeout(() => document.body.classList.add("pronto"), 100));
+
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) document.body.dataset.fundo = e.target.dataset.fundo;
+      }
+    }, { rootMargin: "-5% 0px -95% 0px" });
+    document.querySelectorAll("header, main [data-fundo], footer").forEach((s) => observador.observe(s));
+
+    // "Ver cartaz" desliza até ao cartaz em vez de saltar
+    const DURACAO = 1000; // milissegundos
+    document.querySelectorAll('a[href="#cartaz"]').forEach((link) => link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault();
+      const partida = scrollY;
+      document.querySelector("#cartaz").scrollIntoView(); // mede o destino e volta logo, sem se ver
+      const chegada = scrollY;
+      scrollTo(0, partida);
+
+      // Se a pessoa mexer na página a meio, o deslize para
+      const parar = new AbortController();
+      for (const gesto of ["wheel", "touchstart", "keydown"]) {
+        addEventListener(gesto, () => parar.abort(), { signal: parar.signal, passive: true });
+      }
+      const inicio = performance.now();
+      const passo = (agora) => {
+        if (parar.signal.aborted) return;
+        const t = Math.min(Math.max((agora - inicio) / DURACAO, 0), 1);
+        const suave = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; // arranca e trava devagar
+        scrollTo(0, partida + (chegada - partida) * suave);
+        if (t < 1) return requestAnimationFrame(passo);
+        parar.abort();
+        location.hash = "cartaz";
+      };
+      requestAnimationFrame(passo);
+    }));
+
+    // Clicar num email copia-o e mostra o aviso durante 2 segundos
+    const copiar = async (texto) => {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        // Alternativa para quando o browser não deixa usar a área de transferência
+        const antes = document.activeElement;
+        const campo = document.createElement("textarea");
+        campo.value = texto;
+        campo.style.cssText = "position:fixed;opacity:0";
+        document.body.append(campo);
+        campo.select();
+        const copiou = document.execCommand("copy");
+        campo.remove();
+        antes?.focus({ preventScroll: true });
+        return copiou;
+      }
+    };
+    document.querySelectorAll(".copiar").forEach((botao) => {
+      const aviso = botao.querySelector(".aviso");
+      let espera;
+      botao.addEventListener("click", async () => {
+        const copiou = await copiar(botao.dataset.email);
+        aviso.textContent = copiou ? "Email copiado!" : "Não foi possível copiar";
+        botao.classList.add("copiado");
+        clearTimeout(espera);
+        espera = setTimeout(() => {
+          botao.classList.remove("copiado");
+          aviso.textContent = "";
+        }, 2000);
+      });
+    });
+
+    // O vídeo só toca enquanto a secção dele está no ecrã
+    const seccaoVideo = document.querySelector(".video");
+    const video = seccaoVideo.querySelector("video");
+    if (video) {
+      let visivel = false;
+      const tocar = () => { if (visivel && video.paused) video.play().catch(() => { }); };
+      new IntersectionObserver(([e]) => {
+        visivel = e.isIntersecting;
+        if (visivel) tocar();
+        else video.pause();
+      }).observe(seccaoVideo);
+      // Em modo de pouca energia o Safari bloqueia o arranque: tenta de novo a cada clique, toque ou tecla
+      for (const gesto of ["click", "touchend", "keydown"]) document.addEventListener(gesto, tocar);
+    }
+  </script>
+
+</body>
+
+</html>

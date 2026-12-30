@@ -1,0 +1,807 @@
+/* Cores do site: muda aqui e muda em todo o lado */
+:root {
+  --fundo: black;
+  --roxo: #8B5CF6;
+  --lilas: #C4A7FF;
+  --laranja: #FF5B2E;
+  --preto: #0A0A0A;
+  --branco: #FFFFFF;
+  --margem: max(1.25rem, 5vw);
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Escala do site: os tamanhos estão em rem (1rem = 16px num ecrã normal).
+   Acima de 1600px de largura, o rem cresce com o ecrã e tudo mantém as proporções */
+html {
+  font-size: max(100%, min(1vw, 1.8vh));
+  scroll-padding-top: 4.75rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1.0625rem/1.55 Archivo, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Fundos: cada secção escolhe o seu no index.html, em data-fundo: preto ou branco */
+:root {
+  --passagem: 70vh; /* comprimento do degradê do vídeo: mais alto = transição mais lenta */
+}
+
+[data-fundo="preto"] {
+  --fundo: black;
+  --texto: var(--branco);
+  --botao: var(--laranja);
+  --botao-texto: var(--preto);
+}
+
+[data-fundo="branco"] {
+  --fundo: var(--branco);
+  --texto: var(--preto);
+  --botao: var(--preto);
+  --botao-texto: var(--branco);
+}
+
+header[data-fundo],
+section[data-fundo] {
+  position: relative;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* Degradê entre secções: .sai faz a primeira metade, .entra faz a segunda */
+.sai,
+.entra {
+  --passagem: 34vh; /* mais curta do que a do vídeo */
+}
+.sai { padding-bottom: calc(clamp(1.5rem, 3vw, 3rem) + var(--passagem) / 2); }
+.entra {
+  padding-top: calc(clamp(1.5rem, 3vw, 3rem) + var(--passagem) / 2);
+  scroll-margin-top: calc(var(--passagem) / -2); /* os links para esta secção param no título */
+}
+.sai::after,
+.entra::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--passagem) / 2);
+  pointer-events: none;
+}
+.sai::after { bottom: 0; }
+.entra::before { top: 0; }
+
+.sai[data-fundo="branco"]::after { background: linear-gradient(#FFF, #F2F2F2 25%, #D4D4D4 50%, #AAA 75%, #808080); }
+.entra[data-fundo="preto"]::before { background: linear-gradient(#808080, #555 25%, #2B2B2B 50%, #0D0D0D 75%, #000); }
+
+.marca img { transition: filter .5s ease; }
+body[data-fundo="branco"] .marca img { filter: brightness(0); }
+
+/* Letras de título */
+h1,
+h2,
+h3,
+dd,
+.video p {
+  margin: 0;
+  font-stretch: 115%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+h1 {
+  font-size: clamp(3.75rem, 9.4vw, 8.25rem);
+  line-height: .88;
+}
+
+h2 {
+  font-size: clamp(2.375rem, 5.4vw, 4.5rem);
+}
+
+/* A palavra ELECTRIC: sempre direita e em maiúsculas */
+.electric {
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+/* Estrutura */
+section {
+  padding: clamp(4rem, 8vw, 7.5rem) var(--margem);
+}
+
+.largura {
+  max-width: 77.5rem;
+  margin: 0 auto;
+}
+
+.preto {
+  background: black;
+  color: var(--branco);
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23.75rem), 1fr));
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+
+.duas-colunas.topo {
+  align-items: start;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.375rem;
+  padding: 0 1.625rem;
+  background: var(--botao);
+  color: var(--botao-texto);
+  transition: background-color .5s ease, color .5s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
+  font-weight: 700;
+}
+
+/* Ao passar o rato, o botão cresce; ao clicar, encolhe um pouco */
+@media (hover: hover) {
+  .botao:hover { transform: scale(1.07); }
+}
+
+.botao:active { transform: scale(1.02); }
+
+.botao.pequeno {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+}
+
+.botao.contorno {
+  background: none;
+  color: inherit;
+  border: .125rem solid;
+  padding: 0 1.5rem;
+}
+
+/* Emails que se copiam ao clicar: o aviso aparece no lugar do email, sem mudar a largura */
+.copiar,
+.contacto {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.copiar svg,
+.contacto svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.copiar-texto { display: grid; }
+.copiar-texto span { grid-area: 1 / 1; }
+.copiado .copiar-texto span:first-child { visibility: hidden; }
+
+/* Barra fixa */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 0 var(--margem);
+  background: var(--fundo);
+  color: var(--texto);
+  transition: background-color .5s ease, color .5s ease;
+}
+
+.barra .largura {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.75rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 3.75rem;
+}
+
+.marca img {
+  width: 2.3125rem;
+  height: 3.375rem;
+}
+
+/* Os pilares: onde acaba e começa cada um, em fração da largura do edifício */
+:root {
+  --p1: .182;
+  --p2: .437;
+  --p3: .611;
+  --p4: .823;
+}
+
+/* Abertura: o edifício do logótipo, branco sobre preto */
+.abertura {
+  --predio: calc(100vw - 2 * var(--margem)); /* largura do edifício */
+  --letra: calc(var(--predio) / 6.55); /* tamanho do título */
+  --angulo: 14deg; /* inclinação do edifício */
+  --queda: calc(var(--predio) * .2493); /* quanto o telhado desce: largura x tangente do ângulo */
+  --passagem: 34vh; /* esta transição é mais curta do que as outras */
+  padding: .75rem var(--margem) var(--passagem);
+  overflow: clip;
+}
+
+/* O preto entre os pilares clareia até ao branco de "O evento" */
+.abertura::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--passagem) + 30vh); /* começa por trás dos pilares, sem ocupar mais espaço */
+  background: linear-gradient(
+    #000000 0%, #000000 5%, #020202 10%, #070707 15%, #0F0F0F 20%, #1A1A1A 25%, #2A2A2A 30%,
+    #3C3C3C 35%, #515151 40%, #686868 45%, #808080 50%, #979797 55%, #AEAEAE 60%, #C3C3C3 65%,
+    #D5D5D5 70%, #E5E5E5 75%, #F0F0F0 80%, #F8F8F8 85%, #FDFDFD 90%, #FFFFFF 95%, #FFFFFF 100%
+  ); /* curva suave: arranca e acaba devagar, sem marcas */
+}
+
+/* Os pilares dissolvem-se: três cópias, cada uma mais desfocada, entram umas por cima das outras */
+.nevoa,
+.nevoa i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--passagem);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nevoa { z-index: 2; }
+
+.nevoa i {
+  -webkit-mask-image: linear-gradient(transparent var(--de), #000 var(--ate));
+  mask-image: linear-gradient(transparent var(--de), #000 var(--ate));
+}
+
+.nevoa i:nth-child(1) { --desfoque: 1vw; --de: 0%; --ate: 16%; }
+.nevoa i:nth-child(2) { --desfoque: 4vw; --de: 8%; --ate: 38%; }
+.nevoa i:nth-child(3) { --desfoque: 11vw; --de: 24%; --ate: 62%; }
+
+/* Os pilares desfocados; sobram 30vw para cada lado, para o desfoque não ter bordas */
+.nevoa i::before {
+  --w: calc(100% - 60vw - 2 * var(--margem));
+  --x0: calc(30vw + var(--margem));
+  content: "";
+  position: absolute;
+  inset: -30vw;
+  background: linear-gradient(90deg, #000 var(--x0), #FFF 0 calc(var(--x0) + var(--w) * var(--p1)), #000 0 calc(var(--x0) + var(--w) * var(--p2)), #FFF 0 calc(var(--x0) + var(--w) * var(--p3)), #000 0 calc(var(--x0) + var(--w) * var(--p4)), #FFF 0 calc(var(--x0) + var(--w)), #000 0);
+  filter: blur(var(--desfoque));
+}
+
+/* O mesmo clarear do fundo, na mesma posição */
+.nevoa i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--passagem) + 30vh);
+  background: linear-gradient(
+    rgb(255 255 255 / 0.000) 0%, rgb(255 255 255 / 0.001) 5%, rgb(255 255 255 / 0.009) 10%, rgb(255 255 255 / 0.027) 15%,
+    rgb(255 255 255 / 0.058) 20%, rgb(255 255 255 / 0.104) 25%, rgb(255 255 255 / 0.163) 30%, rgb(255 255 255 / 0.235) 35%,
+    rgb(255 255 255 / 0.317) 40%, rgb(255 255 255 / 0.407) 45%, rgb(255 255 255 / 0.500) 50%, rgb(255 255 255 / 0.593) 55%,
+    rgb(255 255 255 / 0.683) 60%, rgb(255 255 255 / 0.765) 65%, rgb(255 255 255 / 0.837) 70%, rgb(255 255 255 / 0.896) 75%,
+    rgb(255 255 255 / 0.942) 80%, rgb(255 255 255 / 0.973) 85%, rgb(255 255 255 / 0.991) 90%, rgb(255 255 255 / 0.999) 95%,
+    rgb(255 255 255 / 1.000) 100%
+  );
+}
+
+#evento { padding-top: clamp(1.5rem, 3vw, 3rem); }
+
+/* O edifício inteiro inclina de uma vez, como no logótipo */
+.edificio {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(var(--queda) + 12vw);
+  color: var(--preto);
+  transform: skewY(var(--angulo));
+  transform-origin: 0 0;
+}
+
+.fachada {
+  padding: calc(var(--letra) * .2) calc(var(--letra) * .14) calc(var(--letra) * .1);
+  background: var(--branco);
+}
+
+/* Os pilares descem até ao fim da abertura */
+.edificio::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 250vh;
+  background: linear-gradient(90deg, var(--branco) calc(100% * var(--p1)), transparent 0 calc(100% * var(--p2)), var(--branco) 0 calc(100% * var(--p3)), transparent 0 calc(100% * var(--p4)), var(--branco) 0);
+}
+
+.edificio h1 {
+  font-size: var(--letra);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: .8;
+  white-space: nowrap;
+}
+
+.edificio h1 span { display: block; }
+
+.pilares {
+  --botao: var(--laranja);
+  --botao-texto: var(--preto);
+  margin-top: -1px;
+  padding: .875rem calc(var(--letra) * .18) 1.5rem;
+  background: var(--branco);
+}
+
+.resumo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+/* O evento */
+.texto-grande {
+  max-width: 60ch;
+  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.texto-grande p {
+  margin: 0 0 1rem;
+}
+
+.factos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.625rem), 1fr));
+  gap: 1rem;
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+}
+
+.factos div {
+  padding: 1.25rem 1.25rem 2rem;
+  background: var(--laranja);
+  color: var(--preto);
+}
+
+.factos div:nth-child(3n+2) {
+  background: var(--lilas);
+}
+
+.factos div:nth-child(3n) {
+  background: var(--roxo);
+}
+
+#bilhetes { scroll-margin-top: 1.5rem; } /* os botões de bilhetes param aqui */
+
+/* Quadrados com link (local e bilhetes): são todos eles um botão */
+.factos .clicavel {
+  position: relative;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.factos .clicavel a::after { /* estica o link até às bordas do quadrado */
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.factos .clicavel a:focus-visible { outline: none; }
+.factos .clicavel a:focus-visible::after { outline: 3px solid var(--preto); outline-offset: 4px; }
+
+.seta {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (hover: hover) {
+  .factos .clicavel:hover { transform: scale(1.03); }
+  .factos .clicavel:hover .seta { transform: translate(.25rem, -.25rem); }
+}
+
+.factos .clicavel:active { transform: scale(1.01); }
+
+.factos dt {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.factos dd {
+  margin-top: .625rem;
+  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+  line-height: 1.12;
+}
+
+/* Lugares para fotografias: com uma <img> lá dentro, a imagem preenche o espaço */
+.foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  background: var(--preto);
+  color: var(--branco);
+  text-align: center;
+}
+
+.foto img,
+.foto video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recorte {
+  clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%);
+}
+
+.logotipo {
+  aspect-ratio: 16 / 9;
+  background: var(--branco);
+  color: var(--preto);
+  font-size: 1rem;
+}
+
+.logotipo img {
+  object-fit: contain;
+  padding: 8%;
+}
+
+/* Vídeo: fica parado atrás da página e o conteúdo passa por cima */
+.video {
+  position: relative;
+  padding: 0;
+  color: var(--branco);
+}
+
+.video .foto {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  aspect-ratio: auto;
+  background: #262626;
+}
+
+/* Esconde o botão de play que o Safari mostra quando bloqueia o arranque */
+.video video::-webkit-media-controls-start-playback-button { display: none; }
+
+/* Véu escuro para a frase se ler por cima do vídeo */
+.video .foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / .4);
+}
+
+.video-texto {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 var(--margem);
+}
+
+.video p {
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 1.04;
+}
+
+.passagem { height: var(--passagem); }
+.passagem.para-video { background: linear-gradient(#FFF, rgb(255 255 255 / .93) 15%, rgb(255 255 255 / .5) 50%, rgb(255 255 255 / .07) 85%, transparent); }
+.passagem.para-pagina { background: linear-gradient(transparent, rgb(255 255 255 / .07) 15%, rgb(255 255 255 / .5) 50%, rgb(255 255 255 / .93) 85%, #FFF); }
+
+/* Cartaz */
+/* O link para o cartaz passa o degradê do vídeo; o espaço extra deixa o título abaixo da barra */
+#cartaz {
+  padding-top: calc(clamp(4rem, 8vw, 7.5rem) + 4.75rem);
+  scroll-margin-top: -76px;
+}
+
+.artistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.375rem, 27%)), 1fr));
+  gap: 3rem clamp(1rem, 3vw, 2.75rem);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* No telemóvel: um artista por linha, ao centro */
+@media (max-width: 599px) {
+  .artistas {
+    grid-template-columns: min(100%, 18.75rem); /* tamanho máximo de cada artista */
+    justify-content: center;
+  }
+
+  .artistas li h3 { font-size: 1.75rem; }
+}
+
+/* As cores alternam e trocam de ordem na segunda fila */
+.artistas .foto,
+.organizacao .foto {
+  background: var(--laranja);
+  color: var(--preto);
+}
+
+.artistas li:is(:nth-child(6n+2), :nth-child(6n+4)) .foto {
+  background: var(--lilas);
+}
+
+.artistas li:is(:nth-child(6n+3), :nth-child(6n+5)) .foto {
+  background: var(--roxo);
+}
+
+.artistas h3 {
+  margin-top: 1.125rem;
+  font-size: clamp(1.3125rem, 2.2vw, 1.875rem);
+}
+
+.artistas p {
+  margin: .375rem 0 0;
+}
+
+/* Organização */
+.organizacao {
+  gap: 3.5rem clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.organizacao article:nth-child(even) .foto {
+  background: var(--lilas);
+}
+
+.organizacao h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+}
+
+.organizacao p {
+  margin: .625rem 0 0;
+  max-width: 52ch;
+}
+
+.organizacao .funcao {
+  font-weight: 600;
+}
+
+/* Em ecrãs pequenos: organização lado a lado */
+@media (max-width: 859px) {
+  .duas-colunas.organizacao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .organizacao h3 {
+    margin-top: 1rem;
+    font-size: clamp(.9375rem, 4.6vw, 2.125rem);
+  }
+
+  .organizacao p {
+    font-size: .9375rem;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Patrocínios */
+/* Vem logo a seguir à organização, também em preto */
+#patrocinios {
+  padding-top: 0;
+  scroll-margin-top: 2.25rem;
+}
+
+.patrocinadores {
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.patrocinadores-pequenos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.apoiar {
+  align-items: center;
+  gap: .75rem 3rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.apoiar h3 {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+}
+
+.apoiar .copiar {
+  padding: 0 1.25rem;
+  font-size: clamp(.875rem, 4vw, 1.0625rem); /* cabe nos telemóveis estreitos */
+}
+
+/* Rodapé */
+footer {
+  padding: 1.5rem var(--margem);
+  border-top: 1px solid #4A4A4A;
+}
+
+footer .largura {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+footer img {
+  width: 3rem;
+  height: 4.375rem;
+}
+
+.contactos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2.5rem;
+}
+
+footer .copiar,
+footer .contacto {
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  color: #D0D0D0;
+}
+
+@media (hover: hover) {
+  footer .copiar:hover,
+  footer .contacto:hover { color: var(--branco); }
+}
+
+/* Ecrãs maiores */
+@media (min-width: 800px) {
+  .barra .largura {
+    max-width: none;
+  }
+}
+
+/* Com largura para isso, o texto fica dentro dos três pilares */
+@media (min-width: 1000px) {
+  :root {
+    --p1: .22;
+    --p2: .39;
+    --p3: .61;
+    --p4: .78;
+  }
+
+  .abertura {
+    --letra: calc(var(--predio) / 10.3);
+    --angulo: 11deg;
+    --queda: calc(var(--predio) * .1944);
+    padding-top: .75rem;
+  }
+
+  .edificio {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 4.75rem - .75rem - 2rem - var(--queda));
+    min-height: calc(var(--letra) * 1.1 + 14.375rem);
+    margin-bottom: var(--queda);
+  }
+
+  .edificio h1 span { display: inline; }
+
+  .pilares {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 22%);
+    justify-content: space-between;
+    padding: 0;
+    background: linear-gradient(90deg, var(--branco) calc(100% * var(--p1)), transparent 0 calc(100% * var(--p2)), var(--branco) 0 calc(100% * var(--p3)), transparent 0 calc(100% * var(--p4)), var(--branco) 0); /* igual ao prolongamento, para não haver desvios */
+  }
+
+  .pilar {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 1.3vw 1.6vw;
+  }
+
+  .resumo { font-size: clamp(1.0625rem, 1.5vw, 1.75rem); }
+
+  .botoes .botao {
+    justify-content: center;
+    padding: 0 .5rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 860px) {
+  .organizacao article:nth-child(2) {
+    margin-top: 6rem;
+  }
+}
+
+/* Sem transições enquanto a página carrega, para a barra não piscar */
+body:not(.pronto) .barra,
+body:not(.pronto) .botao,
+body:not(.pronto) .marca img {
+  transition: none;
+}
+
+/* Para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .botao,
+  .marca img,
+  .factos .clicavel,
+  .seta {
+    transition: none !important;
+  }
+
+  .botao:hover,
+  .botao:active,
+  .factos .clicavel:hover,
+  .factos .clicavel:active,
+  .factos .clicavel:hover .seta {
+    transform: none;
+  }
+}
