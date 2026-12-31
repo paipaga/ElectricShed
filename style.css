@@ -98,9 +98,6 @@ section[data-fundo] {
 .sai[data-fundo="branco"]::after { background: linear-gradient(#FFF, #F2F2F2 25%, #D4D4D4 50%, #AAA 75%, #808080); }
 .entra[data-fundo="preto"]::before { background: linear-gradient(#808080, #555 25%, #2B2B2B 50%, #0D0D0D 75%, #000); }
 
-.marca img { transition: filter .5s ease; }
-body[data-fundo="branco"] .marca img { filter: brightness(0); }
-
 /* Letras de título */
 h1,
 h2,
@@ -172,7 +169,7 @@ section {
   padding: 0 1.625rem;
   background: var(--botao);
   color: var(--botao-texto);
-  transition: background-color .5s ease, color .5s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
   font-weight: 700;
 }
 
@@ -225,9 +222,8 @@ section {
   top: 0;
   z-index: 5;
   padding: 0 var(--margem);
-  background: var(--fundo);
-  color: var(--texto);
-  transition: background-color .5s ease, color .5s ease;
+  background: black;
+  color: var(--branco);
 }
 
 .barra .largura {
@@ -428,8 +424,6 @@ section {
   background: var(--roxo);
 }
 
-#bilhetes { scroll-margin-top: 1.5rem; } /* os botões de bilhetes param aqui */
-
 /* Quadrados com link (local e bilhetes): são todos eles um botão */
 .factos .clicavel {
   position: relative;
@@ -551,9 +545,9 @@ section {
 .passagem.para-video { background: linear-gradient(#FFF, rgb(255 255 255 / .93) 15%, rgb(255 255 255 / .5) 50%, rgb(255 255 255 / .07) 85%, transparent); }
 .passagem.para-pagina { background: linear-gradient(transparent, rgb(255 255 255 / .07) 15%, rgb(255 255 255 / .5) 50%, rgb(255 255 255 / .93) 85%, #FFF); }
 
-/* Cartaz */
-/* O link para o cartaz passa o degradê do vídeo; o espaço extra deixa o título abaixo da barra */
-#cartaz {
+/* Lineup */
+/* O link para o lineup passa o degradê do vídeo; o espaço extra deixa o título abaixo da barra */
+#lineup {
   padding-top: calc(clamp(4rem, 8vw, 7.5rem) + 4.75rem);
   scroll-margin-top: -76px;
 }
@@ -780,18 +774,9 @@ footer .contacto {
   }
 }
 
-/* Sem transições enquanto a página carrega, para a barra não piscar */
-body:not(.pronto) .barra,
-body:not(.pronto) .botao,
-body:not(.pronto) .marca img {
-  transition: none;
-}
-
 /* Para quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
-  .barra,
   .botao,
-  .marca img,
   .factos .clicavel,
   .seta {
     transition: none !important;
