@@ -393,14 +393,39 @@ section {
 }
 
 /* O evento */
-.texto-grande {
-  max-width: 60ch;
-  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
+.manifesto {
+  text-align: center;
+  text-wrap: balance; /* linhas com comprimentos parecidos */
+}
+
+.manifesto p {
+  max-width: 38ch;
+  margin: 1rem auto 0;
+  font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
   line-height: 1.5;
 }
 
-.texto-grande p {
-  margin: 0 0 1rem;
+/* A primeira parte da frase, como citação */
+.manifesto .citacao {
+  max-width: none;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* A segunda parte, com a ênfase: grande, direita e em maiúsculas */
+.manifesto .destaque {
+  max-width: none;
+  margin-top: clamp(.75rem, 1.5vw, 1.25rem);
+  color: var(--laranja);
+  font-size: clamp(2rem, 5.4vw, 4.5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
 .factos {
