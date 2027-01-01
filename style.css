@@ -549,7 +549,7 @@ section {
 /* O link para o lineup passa o degradê do vídeo; o espaço extra deixa o título abaixo da barra */
 #lineup {
   padding-top: calc(clamp(4rem, 8vw, 7.5rem) + 4.75rem);
-  scroll-margin-top: -76px;
+  scroll-margin-top: -4.75rem;
 }
 
 .artistas {
