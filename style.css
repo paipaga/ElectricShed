@@ -616,6 +616,19 @@ section {
   font-size: clamp(1.3125rem, 2.2vw, 1.875rem);
 }
 
+/* O nome do artista abre o Instagram e cresce ao passar o rato */
+.artistas h3 a {
+  display: inline-block;
+  transform-origin: 0 50%; /* cresce a partir da esquerda, alinhado com a foto */
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (hover: hover) {
+  .artistas h3 a:hover { transform: scale(1.1); }
+}
+
+.artistas h3 a:active { transform: scale(1.04); }
+
 .artistas p {
   margin: .375rem 0 0;
 }
@@ -802,6 +815,7 @@ footer .contacto {
 /* Para quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   .botao,
+  .artistas h3 a,
   .factos .clicavel,
   .seta {
     transition: none !important;
@@ -809,6 +823,8 @@ footer .contacto {
 
   .botao:hover,
   .botao:active,
+  .artistas h3 a:hover,
+  .artistas h3 a:active,
   .factos .clicavel:hover,
   .factos .clicavel:active,
   .factos .clicavel:hover .seta {
